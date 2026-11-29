@@ -352,7 +352,7 @@ $$K_A(y)=K_A(y\mid 1)\qquad I_A(x{:}y)=K_A(y)-K_A(y\mid x)\quad\text{(p. 166)}$$
 
 **Say**
 > A show of hands: A, B, C or D? Most of you will say B, the fire, and that is what Tolstoy wrote: "… with his back to the fire, and fell asleep at once." The model says C, "him": 5.84 %. Then "himself" 2.88 %, "her" 2.67 %, and the fire only 0.08 %. It only sees the word "to", and after "to" Russian most often has a pronoun. You used what you know about campfires and tired soldiers: that is the a priori information in Kolmogorov's $K(\text{text}\mid\text{what the guesser knows})$.
-> This is not Kolmogorov's experiment. The paper does not say how his guessers worked; the usual method is letter by letter (Shannon 1951, outside the paper). Here it is one word out of four, and the wrong options are the model's own favourites, so on the ten rounds on the site the model is right only twice. The point is the same as his: the more the guesser knows, the fewer bits the text costs.
+> This is not Kolmogorov's experiment. The paper does not say how his guessers worked; the usual method is letter by letter (Shannon 1951, outside the paper). Here it is one word out of four, and the wrong options are the model's own favourites, so on the ten rounds on the site the model is right only twice. Over all of volume 4 its first guess is right 11.2 % of the time (always saying «и», "and", gets 4.8 %); the real word is in its first 10 guesses 29 % of the time. The point is the same as his: the more the guesser knows, the fewer bits the text costs.
 >
 > Left out of the slide: the model, trained on volumes 1–3, sees only «к» ("to").
 

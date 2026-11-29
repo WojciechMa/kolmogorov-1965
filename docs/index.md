@@ -36,7 +36,7 @@ All numbers on the implementation pages come from the scripts in [`scripts/`](ht
 |---|---|
 | `fetch_war_and_peace.py` | downloads the Russian original from Wikisource into `data/` (not part of the repository) |
 | `war_and_peace_stats.py` | §1: size, alphabet, quotes, encodings of the Austerlitz sentence |
-| `bigram_coder.py` | §2: word-pair model, test on an unseen volume, arithmetic coder |
+| `bigram_coder.py` | §2: word-pair model, test on an unseen volume (bits per character and next-word guessing), arithmetic coder |
 | `algorithmic_demo.py` | §3: compressor bounds, information shared between volumes, squares table |
 | `make_figures.py` | the figures used on the slides, including compressor bounds on the novel |
 | `make_guessing_game.py` | the ten rounds of the guessing game, with the model's options and probabilities |

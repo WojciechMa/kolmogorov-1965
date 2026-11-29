@@ -107,6 +107,42 @@ def decode(bits, m):
     return out[:-1]
 
 
+def guess_ranks(sents, m):
+    """Rank of each real next word on the interpolated model's list, as in the guessing game.
+
+    Candidates are all known words (no end or unknown marker), ordered by probability and then
+    alphabetically. A word the model has never seen has no rank (None): it cannot be guessed.
+    """
+    import numpy as np
+    assert LAMBDA == 0.7, "the integer scores below use 7 and 3"
+    words = [w for w in m["vocab"] if w not in (UNK, END)]
+    pos = {w: i for i, w in enumerate(words)}
+    uni = np.array([m["unigram"][w] + 1 for w in words], dtype=np.int64)
+    den = m["tokens"] + len(m["vocab"])
+    by_context = {}
+    for s in sents:
+        w = tokenize(s)
+        for a, b in zip(w, w[1:-1]):
+            by_context.setdefault(a if a in m["index"] or a == START else UNK, []).append(b)
+    ranks = []
+    for a, targets in by_context.items():
+        ctx = m["context"][a]
+        # exact integer version of LAMBDA * count(a b) / count(a) + (1 - LAMBDA) * (count(b) + 1) / den
+        score = 3 * uni * max(ctx, 1)
+        if ctx:
+            idx, cum = m["successors"].get(a, ([], [0]))
+            for i, c in zip(idx, np.diff(cum)):
+                if m["vocab"][i] in pos:
+                    score[pos[m["vocab"][i]]] += 7 * int(c) * den
+        for b in targets:
+            if b not in pos:
+                ranks.append(None)
+                continue
+            k = pos[b]
+            ranks.append(1 + int((score > score[k]).sum()) + int((score[:k] == score[k]).sum()))
+    return ranks, words[int(np.argmax(uni))]
+
+
 def chars(sents):
     return sum(len(w) + 1 for s in sents for w in s)
 
@@ -136,6 +172,18 @@ def main():
     for name, p in (("add-one", prob), (f"interpolated (lambda={LAMBDA})", prob_interpolated)):
         bits = sum(code_length(s, m_train, p) for s in test_sents)
         print(f"  {name:28s} {bits / chars(test_sents):.2f} bits per character (letters + spaces)")
+
+    ranks, top_word = guess_ranks(test_sents, m_train)
+    known = sorted(r for r in ranks if r is not None)
+    print(f"guessing the next word in volume 4 (interpolated model, {len(ranks):,} words, "
+          f"unseen words count as misses):")
+    for k in (1, 5, 10, 100):
+        hits = sum(1 for r in known if r <= k)
+        print(f"  real word among the model's first {k:>3}: {hits:,} ({100 * hits / len(ranks):.1f} %)")
+    all_ranks = sorted(known) + [float("inf")] * (len(ranks) - len(known))
+    print(f"  median rank of the real word: {all_ranks[len(all_ranks) // 2]:,}")
+    same = sum(1 for s in test_sents for w in s if w == top_word)
+    print(f"  baseline, always guessing the most frequent word «{top_word}»: {same:,} ({100 * same / len(ranks):.1f} %)")
 
     m_all = train(all_sents)
     in_sample = sum(code_length(s, m_all, prob_interpolated) for s in all_sents)

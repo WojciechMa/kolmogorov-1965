@@ -157,6 +157,7 @@ The novel has five parts. The model is trained on volumes 1–3 and tested on vo
 | Setting | Result |
 |---|---|
 | **Honest test:** train on volumes 1–3 (24,475 sentences, 40,151 distinct words), test on volume 4 (4,770 sentences, 69,448 words, of which 8.7 % never occurred in volumes 1–3) | add-one: **2.96** bits per character; interpolated: **2.47** bits per character |
+| **Guessing the next word** in volume 4, as in [the guessing game](guessing-game.md): the interpolated model ranks all 40,151 words it knows, and we check where the real word is | right first time: **11.2 %**; among its first 5: 22.8 %; first 10: 29.0 %; first 100: 50.6 %; median position: 94. Always guessing «и» ("and"): 4.8 % |
 | **In-sample:** train and test on the whole novel | interpolated: **1.05** bits per character |
 | **Austerlitz sentence**, model trained on the whole novel | add-one: 114.8 bits (coded: 113 bits, decoded back correctly); interpolated: **59.5** bits |
 
@@ -172,6 +173,7 @@ It is slightly shorter than the ideal 114.8 bits because the coder sends the sho
 
 - **Smoothing matters more than the model.** Add-one costs 20 % more than interpolation on unseen text, and on the single sentence almost twice as much.
 - **In-sample numbers flatter.** 1.05 bits per character in-sample against 2.47 on an unseen volume: a model trained on the whole novel has partly *memorised* it. The honest total must include the size of the model itself, and "model + data" is exactly the two-part description that §3 counts.
+- **Bits and guesses measure the same thing.** The model names the next word correctly about one time in nine (11.2 %), twice as often as always saying «и» (4.8 %), the most frequent word. Half the time the real word is not even in its first 100 guesses. The 8.7 % unseen words count as misses: a model cannot name a word it has never seen. A high cost in bits per character means the same thing as a low chance of guessing right, which is why a guessing experiment can give an estimate in bits.
 - **Unseen words are common.** 8.7 % of the words in volume 4 never occurred in volumes 1–3: new names, places and word forms. Without the letter-by-letter fallback each of them would have probability 0.
 - **Unseen word pairs are the rule.** 83 % of the 196,013 distinct word pairs in volumes 1–3 occur only once, and 50 % of the 74,218 word pairs in volume 4 never occurred in training (sentence start and end count as words). Plain counting would give each of them probability 0; this is why smoothing decides the result.
 - **The topic drifts.** The word "небо" (sky) occurs 72 times in the whole novel, 0.025 times per 1,000 characters on average. In the Austerlitz chapters (vol. 1, part 3, ch. XVI and XIX) it is 27–32 times more frequent (0.67 and 0.80 per 1,000). A model with fixed frequencies cannot follow such bursts; per-block statistics (eq. 4) can.
