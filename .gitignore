@@ -1,0 +1,9 @@
+# Source texts: copyrighted PDFs, their extracted text, page renders, and the downloaded novel.
+data/
+
+# Build output
+site/
+
+__pycache__/
+*.pyc
+.venv/

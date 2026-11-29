@@ -1,0 +1,42 @@
+/* GitHub-style "important" callouts have no Material colour of their own. */
+.md-typeset .admonition.important,
+.md-typeset details.important {
+  border-color: #7c4dff;
+}
+
+.md-typeset .important > .admonition-title,
+.md-typeset .important > summary {
+  background-color: rgba(124, 77, 255, 0.1);
+}
+
+.md-typeset .important > .admonition-title::before,
+.md-typeset .important > summary::before {
+  background-color: #7c4dff;
+}
+
+/* Guessing game (implementation/guessing-game.md). */
+.guessing-game {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  padding: 0.8rem 1rem;
+}
+
+.guessing-game .gg-context {
+  font-size: 1.1em;
+}
+
+.guessing-game .gg-english,
+.guessing-game .gg-progress {
+  color: var(--md-default-fg-color--light);
+}
+
+.guessing-game .gg-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.guessing-game .gg-verdict {
+  font-weight: bold;
+}
