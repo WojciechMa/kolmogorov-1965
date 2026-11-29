@@ -108,28 +108,27 @@ def compression():
     def best(sname):
         return min(((bpc[sname, c], c) for c in compressors))
 
-    (b_shuf, c_shuf), (b_rand, c_rand) = best("shuffled"), best("random")
+    b_shuf, c_shuf = best("shuffled")
+    # Only the shuffled control is plotted; the random sample is printed above for the §3 page.
     rows = [
-        (f"Random symbols, uniform\nover the novel's {len(symbols)} ({c_rand})", b_rand),
-        (f"Novel, characters\nshuffled ({c_shuf})", b_shuf),
-        ("Novel, zlib", bpc["original", "zlib"]),
-        ("Novel, xz", bpc["original", "xz"]),
-        ("Novel, bz2", bpc["original", "bz2"]),
+        (f"For comparison, not the novel:\ncharacters shuffled ({c_shuf})", b_shuf, "#999999"),
+        ("Novel, zlib", bpc["original", "zlib"], "#4c72b0"),
+        ("Novel, xz", bpc["original", "xz"], "#4c72b0"),
+        ("Novel, bz2", bpc["original", "bz2"], "#4c72b0"),
     ]
-    fig, ax = plt.subplots(figsize=(11, 5.2))
-    for i, (label, b) in enumerate(rows):
-        ax.barh(i, b, color="#4c72b0")
+    fig, ax = plt.subplots(figsize=(11, 4.6))
+    for i, (label, b, c) in enumerate(rows):
+        ax.barh(i, b, color=c)
         ax.text(b + 0.08, i, f"{b:.2f}", va="center")
+    ax.axhline(0.5, color="grey", lw=0.8)
     g = len(rows)
     ax.barh(g, 1.4 - 0.9, left=0.9, color="white", edgecolor="#4c72b0", hatch="//")
     ax.text(1.48, g, "0.9–1.4", va="center")
     ax.set_yticks(range(g + 1), [r[0] for r in rows] + ["Kolmogorov's human\nguessers (p. 167)"])
     ax.invert_yaxis()
-    for x, label in ((math.log2(len(symbols)), f"log₂ {len(symbols)} = {math.log2(len(symbols)):.2f}"),
-                     (h0, f"letter frequencies: {h0:.2f}")):
-        ax.axvline(x, ls="--", color="grey")
-        ax.text(x - 0.08, g + 0.45, label, color="grey", fontsize=12, ha="right", va="bottom")
-    ax.set_xlim(0, 9)
+    ax.axvline(h0, ls="--", color="grey")
+    ax.text(h0 + 0.08, g + 0.45, f"letter frequencies: {h0:.2f}", color="grey", fontsize=12, va="bottom")
+    ax.set_xlim(0, 7)
     ax.set_xlabel("compressed size (bits per character)")
     ax.set_title(f"Upper bounds on K(War and Peace): {n:,} characters")
     save(fig, "compression.png")

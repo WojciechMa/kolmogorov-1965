@@ -351,8 +351,7 @@ Compressed file + decompressor = a program that prints the novel → **upper bou
 1:15
 - Compressed file + decompressor = a program that prints the novel → upper bound on K.
 - zlib 3.83, xz 2.70, bz2 2.49 bits per character: zlib looks back only 32 KB, xz finds repeats far back, bz2 sorts by context, which suits language best.
-- Shuffled characters: 5.45 (letter-frequency entropy 4.84). Word order is what the compressors exploit.
-- Random symbols over 181 characters: 7.78 (log2 181 = 7.50). Random = incompressible.
+- For comparison, our control (not in the paper): the same characters shuffled cost 5.45 (letter-frequency entropy 4.84). Word order is what the compressors exploit.
 - Kolmogorov's guessers (Moscow State University, p. 167): 0.9–1.4, about twice as good as bz2. Rychkov 0.9–1.1: "less successful guessers" suspected telepathy with the authors.
 - The method is not in the paper; the usual one (Shannon 1951, outside the paper): name the next letter until right, and the guess counts are a code.
 - Guessing appears twice: p. 159 the entropy of literary text (no number), p. 167 an upper bound on K(text | the guesser's knowledge). One experiment, two readings.
@@ -485,7 +484,7 @@ The whole novel, 2,882,858 characters:
 Maths slide (theory of the paper).
 - K ignores run time: the §1 list generator is tiny but would check 34^44 strings; some objects need "a thoroughly unreal duration".
 - Plan: K^t, complexity with a time limit. For a data engineer: a view vs a materialised view.
-- Randomness: a random sequence cannot be compressed (like the random symbols on slide 15).
+- Randomness: a random sequence cannot be compressed (our test on the §3 page: random symbols over the novel's 181 characters stay at 7.78 bits per character).
 - If a set M of N elements has a short description, almost all its members have K(x) ≈ log2 N: these are its random members.
 - So probability rests on complexity, not the other way round: a "new basis for probability theory".
 -->
@@ -524,7 +523,7 @@ Maths slide (theory of the paper).
 <!--
 1:00
 - Reversal: Weaver (course reading), information "relates not so much to what you do say, as to what you could say" (p. 8); Kolmogorov: what is there in one object.
-- Like Shannon, he ignores meaning: the most "informative" string is noise; our random symbols beat War and Peace by a factor of three.
+- Like Shannon, he ignores meaning: the most "informative" string is noise; in our test, random symbols cost three times as much as War and Peace (7.78 vs 2.49 bits per character).
 - Deacon (course reading): information is defined by "its relationship to something that it is not" (2012, p. 126). Neither measure captures that.
 - Weaknesses: a sketch, proofs omitted, the constant waved away; all our numbers are upper bounds.
 - For discussion: is complexity a model of understanding, or only of compression?

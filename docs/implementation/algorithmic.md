@@ -66,7 +66,7 @@ $K$ cannot be computed, but every compressor gives an upper bound (plus the size
 | *Baseline:* the novel with its characters shuffled, best of zlib / xz / bz2 (bz2) | — | 5.45 |
 | *Baseline:* random symbols, uniform over the novel's 181, best of zlib / xz / bz2 (bz2) | — | 7.78 |
 
-![Upper bounds on K(War and Peace): bits per character for random symbols, the shuffled novel, zlib, xz, bz2 and Kolmogorov's guessers](../figures/compression.png)
+![Upper bounds on K(War and Peace): bits per character for zlib, xz, bz2 and Kolmogorov's guessers, with the shuffled novel for comparison](../figures/compression.png)
 
 **What this shows:**
 
