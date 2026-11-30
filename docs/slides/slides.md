@@ -275,7 +275,7 @@ Maths slide (theory of the paper).
   - interpolated: 70 % pair count + 30 % general word frequency → 2.47.
 - Same counts, only the smoothing differs: 0.5 bits per character.
 - 1.05 on its own training text: partly memorised, and the model's size is not counted. Remember this for §3.
-- The sentence: 59.5 bits, interpolated model trained on the whole novel (add-one: 113); §1 needed 84.
+- The sentence: 59.5 bits, interpolated model trained on the whole novel, so in-sample and optimistic (add-one: 113); §1 needed 84.
 - Details: backup slide. Script: bigram_coder.py.
 -->
 
