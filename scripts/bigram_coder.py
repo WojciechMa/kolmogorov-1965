@@ -160,6 +160,12 @@ def main():
     for name, text in vols.items():
         s = list(sentences(text))
         print(f"{name:8s} {len(s):10,} {sum(map(len, s)):8,} {chars(s):15,} {len({w for x in s for w in x}):15,}")
+    sent_counts = Counter(map(tuple, all_sents))
+    n_sents = len(all_sents)
+    h_sents = -sum(c / n_sents * log2(c / n_sents) for c in sent_counts.values())
+    print(f"one probability per sentence: {n_sents:,} sentences, {len(sent_counts):,} distinct, "
+          f"{sum(1 for c in sent_counts.values() if c == 1):,} occur once; "
+          f"H_W = {h_sents:.2f} bits vs uniform log2 {len(sent_counts):,} = {log2(len(sent_counts)):.2f} bits")
     print(f"train: volumes 1-3, {len(train_sents):,} sentences, {sum(map(len, train_sents)):,} words, "
           f"{chars(train_sents):,} letters+spaces, vocabulary {len(m_train['vocab']):,} (incl. end and unknown markers)")
     once = sum(1 for c in m_train["pairs"].values() if c == 1)

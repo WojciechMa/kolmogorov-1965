@@ -267,13 +267,15 @@ Maths slide (theory of the paper).
 
 <!--
 1:30
-- One probability per sentence: almost every sentence occurs once (31,181 sentences, 29,637 distinct) → 14.74 vs uniform 14.86 bits. A sentence not in the book gets p = 0.
-- Word pairs: training is counting, how often b follows a divided by how often a occurs (maximum likelihood). Smoothing gives unseen pairs a share.
-- Train on volumes 1–3, test on volume 4: like a student, learn from the exercises, get tested on new questions.
-- 2.96 with add-one, 2.47 interpolated (λ = 0.7): smoothing matters more than the model.
-- 1.05 on its own training text: the model partly memorised the book, and its size is not counted. Remember this for §3.
-- Volume 4 is hard: 8.7 % of its words and 50 % of its word pairs never occurred in training.
-- The 59.5 bits: interpolated model trained on the whole novel.
+- One probability per sentence: 31,181 sentences, 29,637 distinct, almost all occur once → 14.74 bits vs 14.86 for equal probabilities (11). A sentence not in the book gets p = 0.
+- Word pairs: training is counting, p(b | a) = how often b follows a ÷ how often a occurs.
+- Train on volumes 1–3, test on unseen volume 4: learn from the exercises, get tested on new questions.
+- Problem: 8.7 % of volume 4's words and 50 % of its pairs never occur in training; a plain count gives them p = 0. Smoothing fixes this:
+  - add-one: add 1 to every pair count → 2.96; with 40,000 words the extra 1s take too much from the seen pairs;
+  - interpolated: 70 % pair count + 30 % general word frequency → 2.47.
+- Same counts, only the smoothing differs: 0.5 bits per character.
+- 1.05 on its own training text: partly memorised, and the model's size is not counted. Remember this for §3.
+- The sentence: 59.5 bits, interpolated model trained on the whole novel (add-one: 113); §1 needed 84.
 - Details: backup slide. Script: bigram_coder.py.
 -->
 

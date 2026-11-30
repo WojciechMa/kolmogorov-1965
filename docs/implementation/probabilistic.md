@@ -171,7 +171,7 @@ It is slightly shorter than the ideal 114.8 bits because the coder sends the sho
 
 **What the run shows:**
 
-- **Smoothing matters more than the model.** Add-one costs 20 % more than interpolation on unseen text, and on the single sentence almost twice as much.
+- **Smoothing alone makes a large difference.** Same counts, different smoothing: add-one costs 20 % more than interpolation on unseen text, and on the single sentence almost twice as much.
 - **In-sample numbers flatter.** 1.05 bits per character in-sample against 2.47 on an unseen volume: a model trained on the whole novel has partly *memorised* it. The honest total must include the size of the model itself, and "model + data" is exactly the two-part description that §3 counts.
 - **Bits and guesses measure the same thing.** The model names the next word correctly about one time in nine (11.2 %), twice as often as always saying «и» (4.8 %), the most frequent word. Half the time the real word is not even in its first 100 guesses. The 8.7 % unseen words count as misses: a model cannot name a word it has never seen. A high cost in bits per character means the same thing as a low chance of guessing right, which is why a guessing experiment can give an estimate in bits.
 - **Unseen words are common.** 8.7 % of the words in volume 4 never occurred in volumes 1–3: new names, places and word forms. Without the letter-by-letter fallback each of them would have probability 0.
