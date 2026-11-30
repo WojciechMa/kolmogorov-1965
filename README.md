@@ -32,6 +32,7 @@ python scripts/war_and_peace_stats.py      # §1
 python scripts/bigram_coder.py             # §2
 python scripts/algorithmic_demo.py         # §3
 python scripts/make_figures.py             # slide figures; the compression figure uses the novel
+python scripts/make_qr.py                  # QR code for the closing slide; needs Node.js (npx)
 ```
 
 `inspect_pdfs.py` needs the paper itself. It is still under copyright and therefore not included: place your own copy at `data/kolmogorov65.pdf` and run `python scripts/inspect_pdfs.py` to extract its text.

@@ -40,6 +40,7 @@ All numbers on the implementation pages come from the scripts in [`scripts/`](ht
 | `algorithmic_demo.py` | §3: compressor bounds, information shared between volumes, squares table |
 | `make_figures.py` | the figures used on the slides, including compressor bounds on the novel |
 | `make_guessing_game.py` | the ten rounds of the guessing game, with the model's options and probabilities |
+| `make_qr.py` | the QR code with the site address on the closing slide (uses Node.js: `npx qrcode`) |
 
 The paper itself is not included: it is still under copyright. To rerun `inspect_pdfs.py`, place your own copy of the 1968 reprint in `data/kolmogorov65.pdf`.
 

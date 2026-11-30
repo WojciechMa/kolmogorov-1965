@@ -538,6 +538,8 @@ Maths slide (theory of the paper).
 
 Questions?
 
+![w:220 center](../figures/qr_site.png)
+
 Notes, code and all numbers: **wojciechma.github.io/kolmogorov-1965**
 
 <!-- 0:00 – leave up during questions. -->

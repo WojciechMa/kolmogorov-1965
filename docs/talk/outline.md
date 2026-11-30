@@ -490,6 +490,7 @@ The whole novel, 2,882,858 characters:
 ### 23 · Thank you `0:00`
 **On slide**
 - Thank you · Questions?
+- QR code with the site address ([figures/qr_site.png](../figures/qr_site.png), made by [scripts/make_qr.py](https://github.com/WojciechMa/kolmogorov-1965/blob/main/scripts/make_qr.py))
 - Notes, code and all numbers: wojciechma.github.io/kolmogorov-1965
 
 *Leave up during questions. The full references are on the [home page](../index.md).*
