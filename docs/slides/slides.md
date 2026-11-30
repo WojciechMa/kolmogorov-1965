@@ -109,6 +109,9 @@ Maths slide (theory of the paper).
 - Kolmogorov's example (pp. 157–158): k binary digits plus one "2" → 2^k (k+1) words; k = 3: 32 words, 5 bits.
 - "I consider it important to emphasize its logical independence of probabilistic assumptions" (p. 158).
 - Floridi (course reading; the link is ours): a datum is a difference, no probability needed (Floridi 2010, ch. 1).
+
+- H(x) = log2 N: the number of yes/no questions needed to pick one of N options.
+- I' = ⌊I⌋ + 1: ⌊I⌋ means "I rounded down", so plus one means "rounded up". You cannot send 3.32 binary digits, so you send 4.
 -->
 
 ---
@@ -212,7 +215,10 @@ Maths slide (theory of the paper).
 - "not all pairs (x, y) belonging to the Cartesian product X × Y are 'possible'" (p. 160): full grid 3 × 4 = 12 cells, the + cells are the possible pairs U.
 - All cells +: unrelated variables, the hint saves nothing; the counts multiply and the bits add.
 - Like a database join, but §1 never builds the table: it needs only its size.
-- If asked: (5) H(y|a) = log2 N(Y_a); (7) H(x|x) = 0, I(x:x) = H(x).
+
+- (5) H(y|x): the questions about y still needed after the hint, i.e. log2 of the number of + cells in that row.
+- (6) column I(x:y): 2 bits minus what is left, so 2 − log2(number of + in the row).
+- (7) H(x|x) = 0, I(x:x) = H(x): knowing x leaves nothing to guess about x, so x tells everything about itself. A sanity check every approach must pass.
 -->
 
 ---
@@ -233,7 +239,13 @@ Maths slide (theory of the paper).
 - If asked about Bayes (our link, not in the paper):
   - shared: p(y) is the prior, p(y|x) the posterior; I_W measures how much uncertainty the update removes;
   - different: Bayes asks what to believe after one observation; here the joint distribution is given and the number is an average. For one x it can be negative (slide 12).
-- If asked: (9) H_W(y|x) = −Σ p(y|x) log2 p(y|x); (12) H_W(x|x) = 0.
+
+- (8) H_W(x): −log2 p(x) is the surprise of outcome x in bits (rare outcomes surprise more). H_W is the average surprise, weighted by how often each outcome occurs. With N equally likely outcomes it gives log2 N back.
+- (9) H_W(y|x): the same average surprise about y, but for one particular, known value of x.
+- (10) I_W(x:y): how much that value of x lowers the average surprise about y. The slide 3 pattern.
+- (11) H_W ≤ H: uneven probabilities make outcomes easier to guess, so the average surprise is at most log2 N. Equal only when all outcomes are equally likely.
+- (12) H_W(x|x) = 0: once x is known, nothing is left to guess about x (the sanity check again).
+- (13): averaged over all values of x, the information x gives about y equals the information y gives about x.
 -->
 
 ---
@@ -282,6 +294,8 @@ Maths slide (theory of the paper).
 - Fails for one novel: no distribution over "possible novels" (p. 162); our model had to be trained on the novel itself.
 - Fails for the "hereditary information" of a roach; counting all forms ever on Earth gives "< 100 bits".
 - This is the gap Kolmogorov wants to close.
+
+- Why negative: I_W(x:y) for one x is uncertainty about y before minus after. If that x makes y less predictable (95/5 becomes 50/50), "after" is larger than "before" and the difference is negative. Our example on the equations page: −0.714 bits for that x, but +0.186 on average.
 -->
 
 ---
@@ -312,6 +326,8 @@ Maths slide (theory of the paper).
   - Coin flips: no description shorter than the bits themselves.
   - The novel: structured, so it compresses, but nowhere near as well as the repeat.
 - A compressor is one kind of program; K allows any, for example a language model plus the coded choices.
+
+- K_φ(y|x) = min l(p): φ is the programming method (the "language"). φ(p, x) = y means "run program p on input x and get y". l(p) is the length of p in bits. min means take the shortest program that does it.
 -->
 
 ---
@@ -337,6 +353,10 @@ Maths slide (theory of the paper).
 - The pattern a third time: information = complexity − conditional complexity, "always essentially positive" (I_A ≥ −C), unlike §2.
 - Price: K cannot be computed; we can only bound it from above (next slide).
 - If asked (formal): Φ(n,u) universal, A((n,q),x) = Φ(n,(q,x)), l(n,p) ≤ l(p) + C_n.
+
+- K_A ≤ K_φ + C_φ: the best ("universal") method A is never worse than any other method φ by more than a fixed number of bits C_φ, the cost of naming φ. The same C_φ holds for every x and y.
+- K_A(y) = K_A(y|1): the complexity of y alone is the shortest program given a useless input "1", i.e. with no help.
+- I_A(x:y): how many bits shorter the shortest program for y gets when x is given.
 -->
 
 ---
@@ -487,6 +507,10 @@ Maths slide (theory of the paper).
 - Randomness: a random sequence cannot be compressed (our test on the §3 page: random symbols over the novel's 181 characters stay at 7.78 bits per character).
 - If a set M of N elements has a short description, almost all its members have K(x) ≈ log2 N: these are its random members.
 - So probability rests on complexity, not the other way round: a "new basis for probability theory".
+
+- 34^44: 33 Russian letters plus the space give 34 symbols for each of the 44 positions, about 2.4·10^67 strings to check.
+- K^t(x): the shortest program that prints x within time t. The t is a label, not a power. More time can only make the shortest program shorter; K is the case with no time limit.
+- K(x) ≈ log2 N: naming one member of a set of N costs log2 N bits. A random member has no shorter description than that.
 -->
 
 ---
@@ -507,6 +531,9 @@ Maths slide (theory of the paper).
 - One pattern, three theories, three answers; each fixes the previous weakness and adds a new one.
 - 2.47 is on an unseen volume; 2.49 is bz2; the guessers reach 0.9–1.4.
 - Other problems: individual §2 values can be negative; §3 has the constant and ignores time.
+
+- Information row: the same recipe three times, "before" minus "after learning x". Only the measure changes: a count of options, an average surprise, or a shortest program.
+- 2^5,075,000: Kolmogorov's 1.9 bits per character × the novel's 2,671,190 Russian letters and spaces ≈ 5,075,000 bits. So the novel is one of about 2^5,075,000 grammatical texts of its length.
 -->
 
 ---
