@@ -1,16 +1,13 @@
-# Equations in the talk and in Homework 1
+# Equations in the talk
 
-Every equation from [the equation guide](../equations.md), in the order of the paper, with where it appears in [the slides](https://wojciechma.github.io/kolmogorov-1965/slides/) and whether Homework 1 of the course uses it. The homework questions are only referenced by number; no solutions are given here.
+Every equation from [the equation guide](../equations.md), in the order of the paper, with where it appears in [the slides](https://wojciechma.github.io/kolmogorov-1965/slides/).
 
 How to read the columns:
 
 - **Slide**: the slide number in the current deck; "notes" means only in the speaker notes; "–" means not in the talk. B1 is the backup slide.
 - **Name in notes**: whether the speaker notes name or explain the equation, so the presenter can say what it is. "yes" = named or explained in words; "formula only" = the formula is there but not its name; "no" = absent.
-- **Homework**: the question that uses it; "≈" means the same idea in another setting (for example the probabilistic version of a combinatorial formula).
+- **Homework**: the course exercise question that uses it; "≈" means the same idea in another setting.
 - **Definition**: a standard reference for the concept; the step-by-step explanation is always in [the equation guide](../equations.md).
-
-> [!IMPORTANT]
-> The homework uses the **§2 probabilistic** equations: (8), (9), (10), (11), [2.a], (13), plus (1) for independence. In the talk these are on slide 10 and in its notes; the combinatorial versions on slides 5 and 9 are their special case for equally likely outcomes.
 
 ## §1 Combinatorial (pp. 157–161)
 
@@ -99,4 +96,3 @@ These are the places where two or more equations are used together. They carry t
 - 41 equations in the guide: 26 on a slide, 10 only in the speaker notes, 5 not in the talk: (2), (3), (4), [3.a], [3.d].
 - Not named in the notes: the names **Hartley entropy**, **mutual information**, **invariance theorem** and **algorithmic information** never appear in the notes, although each equation is explained there in words (mutual information and invariance appear on the slides).
 - Only as formulas: (7), (9), (12), [3.n].
-- For the homework, (2) and (3) are the two related equations that are not in the talk: questions 2b·a and 2b·b compute exactly "frequency = count / total" and its entropy.

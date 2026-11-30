@@ -44,7 +44,7 @@ nav:
       - "Guess the next word": implementation/guessing-game.md
   - The talk:
       - Outline and speaker notes: talk/outline.md
-      - Equations in the talk and homework: talk/equation-map.md
+      - Equations in the talk: talk/equation-map.md
       - Slides: https://wojciechma.github.io/kolmogorov-1965/slides/
 
 markdown_extensions:
